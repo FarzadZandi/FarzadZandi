@@ -139,6 +139,8 @@ flowchart TD
     X -- yes --> K["22 Kreise,<br/>6.78% of population"]
     X -- no --> Z["Single burden<br/>or neither"]
     V --> MO["Moran's I = 0.525"]
+    K --> OUT["Descriptive<br/>screening map"]
+    Z --> OUT
 ```
 
 Building the index without pollution keeps the outcome out of the measure. The results are descriptive and area-level. [Open the repository](https://github.com/FarzadZandi/socioeconomic-vulnerability-environmental-justice-germany)
@@ -157,6 +159,9 @@ flowchart TD
     D --> E["Pooled r = 0.39<br/>95% CI 0.31 to 0.46"]
     D --> F["95% prediction interval<br/>-0.12 to 0.73"]
     D --> G["Year and culture<br/>moderators do not hold"]
+    E --> H["Positive on average,<br/>uneven across studies"]
+    F --> H
+    G --> H
 ```
 
 The average association is positive, but it varies a lot between studies. [Open the repository](https://github.com/FarzadZandi/absorptive-capacity-sme-meta-analysis)
@@ -176,6 +181,9 @@ flowchart TD
     Q -- yes --> L["Locked dictionary"]
     Q -- no --> R["Not retained"]
     M --> F["Disagreements<br/>flagged for review"]
+    K --> W["Excel workbook<br/>and text report"]
+    L --> W
+    F --> W
 ```
 
 [Open the repository](https://github.com/FarzadZandi/intercoder-reliability-calculator)
