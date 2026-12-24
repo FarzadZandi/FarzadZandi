@@ -131,7 +131,7 @@ The cohort has 70 startups, 27 accepted and 43 rejected. Transcripts and startup
 <br>
 
 ```mermaid
-flowchart LR
+flowchart TD
     I["Disposable income"] --> V["Vulnerability index,<br/>400 Kreise"]
     E["Leavers without a<br/>school certificate"] --> V
     P["PM2.5 and NO2,<br/>population-weighted"] --> X{"Top 100<br/>on both?"}
@@ -150,7 +150,7 @@ Building the index without pollution keeps the outcome out of the measure. The r
 <br>
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["70 screened articles"] --> B["39 studies,<br/>10,011 observations"]
     B --> C["Reproduce the<br/>submitted result"]
     C --> D["Remove one imputed<br/>outcome, use REML"]
@@ -168,7 +168,7 @@ The average association is positive, but it varies a lot between studies. [Open 
 <br>
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["Coder 1"] --> M["Merge on record ID<br/>and validate"]
     B["Coder 2"] --> M
     M --> K["Agreement, Cohen's kappa,<br/>Gwet's AC1"]
