@@ -4,8 +4,8 @@
     python scripts/build_assets.py
 
 Each picture is plain SVG and CSS with a subset font embedded, because GitHub
-does not run scripts or load outside fonts in README images. Colours: plum is
-the incumbent generation, blue is the successor generation.
+does not run scripts or load outside fonts in README images. Colours: purple
+leads, with turquoise, yellow and dark blue in support.
 """
 import base64, io, math
 from pathlib import Path
@@ -25,9 +25,9 @@ FONTS = {
 TT = {k: TTFont(FD / v[0]) for k, v in FONTS.items()}
 THEMES = {
     "light": dict(ink="#1f2328", mute="#59636e", line="#d1d9e0", bg="#ffffff", soft="#f6f8fa",
-                  old="#8a3b6b", new="#1667a8"),
+                  old="#237c79", new="#8e2a7c", sun="#e0a100", sunt="#8a6100", deep="#1b4a75"),
     "dark": dict(ink="#f0f6fc", mute="#9da7b3", line="#3d444d", bg="#0d1117", soft="#151b23",
-                 old="#dc8fbe", new="#6fb4ea"),
+                 old="#6cc7c3", new="#df8fd0", sun="#ffc53d", sunt="#ffc53d", deep="#8fb8e0"),
 }
 
 
@@ -98,63 +98,136 @@ def d_of(pts): return "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts)
 
 
 # ---------------------------------------------------------------- header
-TOPICS = ["Succession and ownership transitions", "SME digital transformation",
-          "SME internationalisation", "Family firm renewal and growth"]
+TOPICS = ["Digital transformation of SMEs", "Technology startups and incubation",
+          "Succession in family firms", "SME internationalisation"]
 
 
 def header(theme, mobile):
-    W, H = (400, 520) if mobile else (840, 340)
+    W, H = (400, 540) if mobile else (840, 340)
     s = Svg(W, H, theme)
     x = 8 if mobile else 12
-    ny = 54 if mobile else 96
+    ny = 54 if mobile else 88
     s.text(x, ny, "Farzad Zandi", "serif", 50 if mobile else 54)
-    s.text(x, ny + 34, "Entrepreneurship and family business", "sans", 17)
-    s.text(x, ny + 58, "researcher", "sans", 17)
+    s.text(x, ny + 34, "Entrepreneurship, digital transformation,", "sans", 17)
+    s.text(x, ny + 58, "technology startups and family firms", "sans", 17)
     s.text(x, ny + 92, "TUM School of Management", "sans", 15, "mute")
     s.text(x, ny + 112, "Campus Heilbronn", "sans", 15, "mute")
     n, T = len(TOPICS), 16
     s.path(f"M{x} {ny+132}V{ny+156}", "new", 2.5)
-    for i, t in enumerate(TOPICS):
-        s.text(x + 12, ny + 150, t, "ital", 19, "new", cls=f"tp t{i}")
+    for i, tx in enumerate(TOPICS):
+        s.text(x + 12, ny + 150, tx, "ital", 19, "new", cls=f"tp t{i}")
     s.style(f".tp{{opacity:0;animation:tp {T}s infinite}}.t0{{opacity:1}}"
             "@keyframes tp{0%{opacity:0}2%,23%{opacity:1}25%,100%{opacity:0}}" +
             "".join(f".t{i}{{animation-delay:{i*T/n - (0.4 if i == 0 else 0)}s}}" for i in range(n)))
-    # chart: share held by the successor over time
-    cx, cy, cw, ch = (14, 262, 372, 186) if mobile else (404, 52, 416, 216)
-    mg = lambda t: sig(t, .30, 17)
-    ow = lambda t: sig(t, .70, 13)
-    M, O = curve(mg, cx, cy, cw, ch), curve(ow, cx, cy, cw, ch)
-    for g in (0, .5, 1):
-        s.path(f"M{cx} {cy+ch*g}H{cx+cw}", "line", 1, extra='stroke-dasharray="2 5"' if g == .5 else "")
-    s.add(f'<path d="{d_of(M)}L{d_of(O[::-1])[1:]}Z" fill="{s.c["new"]}" class="gap"/>')
-    s.path(d_of(M), "new", 3.5, cls="draw")
-    s.path(d_of(O), "old", 3.5, cls="draw d2")
-    s.style('.gap{opacity:.13;animation:gap 2.6s ease-out}@keyframes gap{0%,60%{opacity:0}}'
-            '.draw{stroke-dasharray:900;animation:draw 2.2s ease-out}.d2{animation-duration:2.8s}'
-            '@keyframes draw{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}')
-    # sweep: one time cursor, one dot on each curve
-    def move(name, fn):
-        k = "".join(f"{8+80*i/24:.1f}%{{transform:translate({cw*i/24:.1f}px,{-ch*fn(i/24):.1f}px)}}" for i in range(25))
-        s.style(f"@keyframes {name}{{0%{{transform:translate(0,{-ch*fn(0):.1f}px)}}{k}100%{{transform:translate({cw}px,{-ch*fn(1):.1f}px)}}}}"
-                f".{name}{{animation:{name} 11s linear 2.8s infinite both}}")
-    move("ma", mg); move("oa", ow); move("cu", lambda t: 0)
-    s.style(".sw{animation:sw 11s linear 2.8s infinite both}@keyframes sw{0%{opacity:0}6%,90%{opacity:1}98%,100%{opacity:0}}")
-    base = cy + ch
-    s.add('<g class="sw">')
-    s.path(f"M{cx} {cy}V{base}", "mute", 1, cls="cu")
-    s.dot(cx, base, 6.5, "new", "ma", f'stroke="{s.c["bg"]}" stroke-width="2"')
-    s.dot(cx, base, 6.5, "old", "oa", f'stroke="{s.c["bg"]}" stroke-width="2"')
-    s.add('</g>')
-    s.text(cx + cw * .30 - 14, cy + ch * .30, "Management", "bold", 14, "new", "end")
-    s.text(cx + cw * .72 + 14, cy + ch * .60, "Ownership", "bold", 14, "old")
-    mix = "#" + "".join(f"{round(int(s.c['bg'][i:i+2], 16)*.87 + int(s.c['new'][i:i+2], 16)*.13):02x}" for i in (1, 3, 5))
-    halo = f'stroke="{mix}" stroke-width="7" stroke-linejoin="round" paint-order="stroke"'
-    s.text(cx + cw * .5, cy + ch * .44, "the interval", "ital", 17, "ink", "middle", extra=halo)
-    s.text(cx + cw * .5, cy + ch * .44 + 19, "I study", "ital", 17, "ink", "middle", extra=halo)
-    s.text(cx, cy - 12, "Held by the successor (stylised)", "sans", 13, "mute")
-    s.text(cx, base + 22, "Incumbent leads", "sans", 13, "mute")
-    s.text(cx + cw, base + 22, "Transfer complete", "sans", 13, "mute", "end")
+    # chart: a firm grows as a startup, changes hands, then renews itself or fades
+    cx, cy, cw, ch = (14, 262, 372, 210) if mobile else (424, 50, 398, 226)
+    A, B = .32, .52
+    path = lambda t: .03 + .45 * sig(t, .19, 20) + .48 * sig(t, .76, 16)
+    fade = lambda t: path(t) if t < B else path(B) - .20 * ((t - B) / (1 - B)) ** 1.5
+    part = lambda fn, a, b, n=40: [(cx + cw * (a + (b - a) * i / n), cy + ch - ch * fn(a + (b - a) * i / n)) for i in range(n + 1)]
+    s.path(f"M{cx} {cy+ch}H{cx+cw}", "line", 1)
+    up, dn = part(path, B, 1), part(fade, B, 1)
+    s.add(f'<path d="{d_of(up)}L{d_of(dn[::-1])[1:]}Z" fill="{s.c["new"]}" class="gap"/>')
+    s.path(d_of(dn), "mute", 2, cls="gapl", extra='stroke-dasharray="3 6"')
+    s.path(d_of(part(path, 0, A)), "sun", 4, cls="dr", extra='pathLength="100"')
+    s.path(d_of(part(path, A, B)), "old", 4, cls="dr r2", extra='pathLength="100"')
+    s.path(d_of(up), "new", 4, cls="dr r3", extra='pathLength="100"')
+    s.style(".gap{opacity:.13;animation:gap 3.4s ease-out}.gapl{animation:gap 3.4s ease-out}@keyframes gap{0%,75%{opacity:0}}"
+            ".dr{stroke-dasharray:100;animation:dr .9s ease-in both}.r2{animation-duration:.6s;animation-timing-function:linear;animation-delay:.9s}"
+            ".r3{animation-duration:1.2s;animation-timing-function:ease-out;animation-delay:1.5s}"
+            "@keyframes dr{0%{stroke-dashoffset:100;opacity:0}1%{opacity:1}100%{stroke-dashoffset:0}}")
+    hx, hy = cx + cw * B, cy + ch - ch * path(B)
+    s.path(f"M{hx:.1f} {hy+9:.1f}V{cy+ch}", "old", 1.2, extra='stroke-dasharray="2 5"')
+    s.add(f'<circle cx="{hx:.1f}" cy="{hy:.1f}" r="7" fill="{s.c["bg"]}" stroke="{s.c["old"]}" stroke-width="3"/>')
+    k = "".join(f"{6+84*i/40:.1f}%{{transform:translate({cw*i/40:.1f}px,{-ch*path(i/40):.1f}px)}}" for i in range(41))
+    s.style(f"@keyframes run{{0%{{transform:translate(0,{-ch*path(0):.1f}px);opacity:0}}5%{{opacity:1}}{k}"
+            f"94%{{opacity:1}}100%{{transform:translate({cw}px,{-ch*path(1):.1f}px);opacity:0}}}}.run{{animation:run 11s linear 3s infinite both}}")
+    s.dot(cx, cy + ch, 6.5, "ink", "run", f'stroke="{s.c["bg"]}" stroke-width="2"')
+    Y = lambda v: cy + ch - ch * v
+    s.text(cx + cw * .25, Y(.17), "Technology", "bold", 14, "sunt")
+    s.text(cx + cw * .25, Y(.17) + 17, "startup", "bold", 14, "sunt")
+    s.text(hx, Y(path(B)) - 18, "Succession", "bold", 14, "old", "middle")
+    s.text(cx + cw * .71, Y(.90), "Digital", "bold", 14, "new", "end")
+    s.text(cx + cw * .71, Y(.90) + 17, "transformation", "bold", 14, "new", "end")
+    s.text(cx + cw, Y(fade(1)) + 22, "without renewal", "ital", 15, "mute", "end")
+    s.text(cx, cy - 12, "A firm's growth (stylised)", "sans", 13, "mute")
+    s.text(cx, cy + ch + 22, "Founding", "sans", 13, "mute")
+    s.text(cx + cw, cy + ch + 22, "Next generation", "sans", 13, "mute", "end")
     s.save(f"header-{'mobile-' if mobile else ''}{theme}.svg")
+
+
+# ------------------------------------------------------------------ tree
+ROOT_T = ["How firms start,", "transform", "and grow"]
+TREE = [
+    ("Technology startups", "sun", [("Which startups incubators accept", "Incubation study"),
+                                    ("How evaluators challenge founders", "Incubation study"),
+                                    ("Born globals and new ventures", "JRME 2022")]),
+    ("Digital transformation", "new", [("Platform capability and resilience", "JEIM 2024"),
+                                       ("Digital leadership and maturity", "JEIM 2024"),
+                                       ("Successors' digital competence", "MSc thesis")]),
+    ("SME internationalisation", "old", [("32 internationalisation patterns", "JRME 2022"),
+                                         ("Spotting opportunities abroad", "JEEE 2021"),
+                                         ("Branding advantage in exports", "BFJ 2022")]),
+    ("Family firm succession", "deep", [("Management and ownership transfer", "Succession data"),
+                                        ("Renewal and growth after succession", "MSc thesis")]),
+    ("Change and learning", "mute", [("Company culture in a crisis", "JCCM 2023"),
+                                     ("Absorptive capacity and performance", "Meta-analysis")]),
+]
+
+
+def tree(theme, mobile):
+    s = Svg(400 if mobile else 840, 778 if mobile else 516, theme)
+    s.style(".ln{stroke-dasharray:100;animation:ln .7s ease-out both}@keyframes ln{0%{stroke-dashoffset:100;opacity:0}1%{opacity:1}100%{stroke-dashoffset:0}}"
+            ".lf{animation:lf .5s ease-out both}@keyframes lf{from{opacity:0}}"
+            ".sap{stroke-dasharray:3 97;animation:sap 10s linear infinite both}@keyframes sap{0%{stroke-dashoffset:3;opacity:0}2%{opacity:1}18%{opacity:1}20%,100%{stroke-dashoffset:-97;opacity:0}}")
+    pl = 'pathLength="100"'
+    if mobile:
+        s.rect(4, 4, 392, 48, "new", r=8)
+        s.text(200, 35, " ".join(ROOT_T), "serif", 19, "bg", "middle")
+        y, last, n = 74, 0, 0
+        ys = []
+        for name, col, leaves in TREE:
+            ys.append(y); y += 40 + len(leaves) * 38 + 14
+        s.path(f"M20 52V{ys[-1]+16}", "line", 2, cls="ln", extra=pl)
+        for b, (name, col, leaves) in enumerate(TREE):
+            y0 = ys[b]; d = .5 + b * .35
+            s.path(f"M20 {y0+16}H40", col, 2.5, cls="ln", extra=f'{pl} style="animation-delay:{d}s"')
+            s.rect(40, y0, 230, 32, "soft", col, 7, "lf", f'stroke-width="2" style="animation-delay:{d}s"')
+            s.text(54, y0 + 22, name, "serif", 17.5, cls="lf", extra=f'style="animation-delay:{d}s"')
+            for i, (l, tag) in enumerate(leaves):
+                ly = y0 + 52 + i * 38
+                g = f'style="animation-delay:{d+.3+i*.12:.2f}s"'
+                s.path(f"M58 {y0+32}V{ly-6}Q58 {ly} 64 {ly}H78", col, 2, cls="ln", extra=f"{pl} {g}")
+                s.dot(82, ly, 4.5, col, "lf", g)
+                s.text(94, ly + 5, l, "sans", 14.5, cls="lf", extra=g)
+                s.text(94, ly + 21, tag, "sans", 12.5, "mute", cls="lf", extra=g)
+    else:
+        lh, gap, y = 32, 17, 20
+        n = sum(len(l) for *_, l in TREE)
+        mid = (n * lh + gap * (len(TREE) - 1)) / 2 + y - 6
+        k = 0
+        for b, (name, col, leaves) in enumerate(TREE):
+            c = y + (len(leaves) - 1) * lh / 2 + 2
+            d = .2 + b * .35
+            g0 = f'{pl} style="animation-delay:{d:.2f}s"'
+            limb = f"M150 {mid:.1f}C190 {mid:.1f} 170 {c:.1f} 212 {c:.1f}"
+            s.path(limb, col, 3.5, cls="ln", extra=g0)
+            s.path(limb, "ink", 3.5, cls="sap", extra=f'{pl} style="animation-delay:{4+b*2}s"')
+            bw = 208
+            s.rect(212, c - 19, bw, 38, "soft", col, 8, "lf", f'stroke-width="2" style="animation-delay:{d+.4:.2f}s"')
+            s.text(212 + bw / 2, c + 6, name, "serif", 16.5, anchor="middle", cls="lf", extra=f'style="animation-delay:{d+.4:.2f}s"')
+            for i, (l, tag) in enumerate(leaves):
+                ly = y + i * lh + 2
+                g = f'style="animation-delay:{d+.7+i*.12:.2f}s"'
+                s.path(f"M{212+bw} {c:.1f}C446 {c:.1f} 436 {ly} 466 {ly}", col, 2, cls="ln", extra=f"{pl} {g}")
+                s.dot(470, ly, 4.5, col, "lf", g)
+                s.text(484, ly + 5, l, "sans", 14.5, cls="lf", extra=g)
+                s.text(834, ly + 5, tag, "sans", 13, "mute", "end", "lf", g)
+            y += len(leaves) * lh + gap
+        s.rect(4, mid - 48, 146, 96, "new", r=10)
+        for i, l in enumerate(ROOT_T):
+            s.text(77, mid - 18 + i * 24, l, "serif", 16.5, "bg", "middle")
+    s.save(f"tree-{'mobile-' if mobile else ''}{theme}.svg")
 
 
 # -------------------------------------------------------------- pipeline
@@ -296,6 +369,103 @@ def m_kappa(s):
     s.style(".kp{animation:kp 7s infinite both}@keyframes kp{0%,4%{opacity:0}14%,94%{opacity:1}100%{opacity:0}}")
 
 
+def m_apply(s):
+    steps = [("Find", 52), ("Tailor", 154), ("Fill", 256)]
+    for i, (l, x) in enumerate(steps):
+        s.rect(x - 28, 26, 56, 62, "soft", "line", 5)
+        for j in range(4):
+            s.path(f"M{x-17} {40+j*11}h{(34, 26, 34, 20)[j]}", "new", 3.5, cls="wr",
+                   extra=f'pathLength="100" style="animation-delay:{i*1.2+j*.2:.1f}s"')
+        s.text(x, 112, l, "sans", 13, "mute", "middle")
+        s.path(f"M{x+34} 57h{34 if i < 2 else 28}", "line", 2.5)
+    s.add(f'<circle cx="350" cy="57" r="27" fill="{s.c["bg"]}" stroke="{s.c["old"]}" stroke-width="3"/>')
+    s.path("M338 58l8 9 17 -19", "old", 4, cls="tick", extra='pathLength="100"')
+    s.text(350, 112, "you submit", "bold", 13, "old", "middle")
+    s.style(".wr{stroke-dasharray:100;animation:wr 8s infinite both}@keyframes wr{0%{stroke-dashoffset:100;opacity:0}1%{opacity:1}8%,94%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}"
+            ".tick{stroke-dasharray:100;animation:tick 8s infinite both}@keyframes tick{0%,52%{stroke-dashoffset:100;opacity:0}53%{opacity:1}60%,94%{stroke-dashoffset:0;opacity:1}100%{opacity:0}}")
+
+
+def m_filter(s):
+    lanes = [("Priority", "new"), ("Review", "old"), ("German required", "sun"), ("Dropped", "mute")]
+    s.path("M150 20V104", "ink", 3)
+    s.text(140, 118, "score", "ital", 13.5, "mute", "middle")
+    for i, (l, c) in enumerate(lanes):
+        y = 28 + i * 23
+        s.path(f"M158 {y}H270", "line", 1.5)
+        s.text(282, y + 4.5, l, "sans", 13, "ink")
+        for j in range(2):
+            y0 = 62 + (-1) ** (i + j) * (6 + 9 * ((i * 2 + j) % 3))
+            s.style(f"@keyframes q{i}{j}{{0%{{transform:translate(0,{y0-y}px);opacity:0}}6%{{opacity:1}}45%{{transform:translate(120px,{(y0-y)*.4:.0f}px)}}"
+                    f"55%{{transform:translate(136px,0)}}90%{{opacity:1}}100%{{transform:translate(236px,0);opacity:0}}}}")
+            s.dot(28, y, 5, c, extra=f'style="animation:q{i}{j} 6s linear {(i*1.5+j*3+.4*i)%6-6:.1f}s infinite both"')
+
+
+def m_sales(s):
+    rows = [("Random forest", 7.34), ("Seasonal naive", 10.46), ("LSTM", 15.52), ("AutoETS", 16.31)]
+    for i, (l, v) in enumerate(rows):
+        y = 20 + i * 22
+        s.text(128, y + 12, l, "sans", 13, "mute", "end")
+        s.rect(138, y, v * 12.5, 15, "new" if i == 0 else "old", r=3, cls="gb", extra=f'style="transform-origin:138px 0;animation-delay:{i*.25}s"')
+        s.text(138 + v * 12.5 + 8, y + 12, f"{v:.1f}%", "bold" if i == 0 else "sans", 13, "ink")
+    s.text(205, 122, "forecast error, weeks 1 to 8 (lower is better)", "ital", 13.5, "mute", "middle")
+    s.style(".gb{animation:gb 7s ease-out infinite both}@keyframes gb{0%{transform:scaleX(0)}18%,100%{transform:none}}")
+
+
+def m_retail(s):
+    f = lambda i: 62 - 17 * math.sin(i * math.pi / 6) - i * .55 + 3 * math.sin(i * 2.1)
+    X = lambda i: 24 + i * 7.6
+    s.path(d_of([(X(i), f(i)) for i in range(37)]), "old", 2.5)
+    s.path(f"M{X(36):.1f} 14V96", "line", 1.5, extra='stroke-dasharray="2 5"')
+    band = [(X(i), f(i) - 3 - (i - 36) * .9) for i in range(36, 49)] + [(X(i), f(i) + 3 + (i - 36) * .9) for i in range(48, 35, -1)]
+    s.add(f'<path d="{d_of(band)}Z" fill="{s.c["new"]}" fill-opacity=".16" class="bd"/>')
+    s.path(d_of([(X(i), f(i)) for i in range(36, 49)]), "new", 3, cls="fc", extra='pathLength="100"')
+    s.text(X(18), 118, "monthly sales", "sans", 13, "mute", "middle")
+    s.text(X(42.3), 118, "next 12 months", "sans", 13, "new", "middle")
+    s.style(".fc{stroke-dasharray:100;animation:fc 7s infinite both}@keyframes fc{0%,8%{stroke-dashoffset:100}40%,100%{stroke-dashoffset:0}}"
+            ".bd{animation:bd 7s infinite both}@keyframes bd{0%,30%{opacity:0}45%,100%{opacity:1}}")
+
+
+def m_weather(s):
+    kinds = ["sun", "sun", "cloud", "cloud", "rain", "rain"]
+    for i, k in enumerate(kinds):
+        x = 50 + i * 62; y = 44
+        g = f'style="animation-delay:{i*.8}s"'
+        s.add(f'<g class="hr" {g}>')
+        if k == "sun":
+            s.dot(x, y, 10, "sun")
+            for a in range(8):
+                q = a * math.pi / 4
+                s.path(f"M{x+14*math.cos(q):.1f} {y+14*math.sin(q):.1f}L{x+18*math.cos(q):.1f} {y+18*math.sin(q):.1f}", "sun", 2.5)
+        else:
+            c = "mute" if k == "cloud" else "deep"
+            yy = y if k == "cloud" else y - 5
+            s.path(f"M{x-13} {yy+8}h25a8 8 0 0 0 1 -16a11 11 0 0 0 -21 -3a9.500 9.500 0 0 0 -5 19z", c, 1, c)
+            if k == "rain":
+                for q in (-8, 1, 10): s.path(f"M{x+q} {y+10}l-3 8", c, 2.5)
+        s.add("</g>")
+        if i < 5: s.path(f"M{x+25} {y}h10", "line", 2)
+    s.text(205, 92, "Next hour = this hour: 0.542", "bold", 14, "new", "middle")
+    s.text(205, 112, "Best trained model: 0.530 (macro-F1)", "sans", 13, "mute", "middle")
+    s.style(".hr{animation:hr 6s infinite both}@keyframes hr{0%{opacity:.3}8%,22%{opacity:1}34%,100%{opacity:.3}}")
+
+
+def m_wallet(s):
+    ch = [70, -22, -14, 30, -26, 18]
+    x, bal = 28, 0
+    base = 100
+    s.path(f"M24 {base}H386", "line", 1.5)
+    for i, v in enumerate(ch):
+        top = max(bal, bal + v)
+        s.rect(x, base - top, 40, abs(v), "new" if v > 0 else "old", r=3, cls="wl", extra=f'style="animation-delay:{i*.45}s"')
+        s.text(x + 20, base - top - 5, "+" if v > 0 else "\u2212", "bold", 14, "new" if v > 0 else "old", "middle", "wl", f'style="animation-delay:{i*.45}s"')
+        bal += v
+        s.path(f"M{x+40} {base-bal}h14", "mute", 1.2)
+        x += 54
+    s.rect(x, base - bal, 40, bal, "sun", r=3, cls="wl", extra='style="animation-delay:2.7s"')
+    s.text(x + 20, 119, "balance", "sans", 13, "mute", "middle")
+    s.style(".wl{animation:wl 8s infinite both}@keyframes wl{0%{opacity:0;transform:translateY(8px)}6%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}")
+
+
 CARDS = [
     ("succession", "Succession event recognizer", "Turns four Orbis exports into a reviewable dataset of family and professional successions.", "Python, Streamlit", m_succession),
     ("orbismatch", "OrbisMatch", "Matches company names to Orbis legal entities and sends unclear cases to a person.", "Python, Playwright", m_match),
@@ -303,6 +473,12 @@ CARDS = [
     ("justice", "Environmental justice in Germany", "Where high vulnerability meets high air pollution across all 400 German Kreise.", "Python, spatial statistics", m_venn),
     ("meta", "Absorptive capacity meta-analysis", "Audits and re-estimates 39 studies of absorptive capacity and SME performance.", "R, random-effects models", m_forest),
     ("kappa", "Intercoder reliability calculator", "Compares two coders, reports kappa and AC1, and locks the agreed dictionary.", "Python, Excel reports", m_kappa),
+    ("apply", "Job application assistant", "Finds jobs, tailors a CV from verified facts and fills forms. The person always submits.", "Python, Claude, browser extension", m_apply),
+    ("filter", "Job filter for Germany", "Scores public job ads against ten CV families and explains every decision.", "Python, SQLite, Excel output", m_filter),
+    ("sales", "Store sales forecast", "Eight-week forecasts for 100 stores, with the best validated model per store.", "Python, random forest, LSTM", m_sales),
+    ("retail", "Retail demand forecasting", "Sorts each product series by its pattern, then picks the model that fits it.", "Python, StatsForecast", m_retail),
+    ("weather", "Weather forecasting test", "Can machine learning beat a simple rule for the next hour in Cluj-Napoca?", "Python, scikit-learn, XGBoost", m_weather),
+    ("wallet", "Personal wallet", "A small desktop app for income and expenses that keeps all data on your computer.", "Python, Tkinter", m_wallet),
 ]
 
 
@@ -363,7 +539,7 @@ def timeline(theme, mobile):
     s.text(x0, y, "Papers", "serif", 18)
     for i, (t, l) in enumerate(PUBS):
         s.dot(X(t), y + 18, 6.5, "old", "pub", f'style="animation-delay:{i*.35}s;transform-origin:{X(t):.1f}px {y+18}px"')
-    s.text(X(2021.3) - 8, y + 23, "five peer-reviewed articles", "sans", fs, "ink", "end")
+    s.text(X(2021.3) - 8, y + 23, "five journal articles", "sans", fs, "ink", "end")
     s.style(".bar{animation:bar 1s ease-out both}@keyframes bar{from{transform:scaleX(0)}}"
             ".pub{animation:pub 4s ease-in-out infinite}@keyframes pub{0%,30%,100%{transform:none}12%{transform:scale(1.35)}}")
     s.save(f"timeline-{'mobile-' if mobile else ''}{theme}.svg")
@@ -382,9 +558,9 @@ if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     for th in THEMES:
         for mob in (False, True):
-            header(th, mob); pipeline(th, mob); timeline(th, mob)
+            header(th, mob); pipeline(th, mob); tree(th, mob); timeline(th, mob)
         for c in CARDS: card(th, c)
     for k, l in (("scholar", "Google Scholar"), ("linkedin", "LinkedIn"), ("researchgate", "ResearchGate")):
-        button(k, l, "#1667a8")
+        button(k, l, "#8e2a7c")
     for k, l in (("orcid", "ORCID"), ("scopus", "Scopus"), ("wos", "Web of Science")):
-        button(k, l, "#57606a")
+        button(k, l, "#1b4a75")

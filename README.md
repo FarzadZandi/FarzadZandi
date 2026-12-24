@@ -2,7 +2,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/header-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/header-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-light.svg" width="100%" alt="Farzad Zandi, entrepreneurship and family business researcher, TUM School of Management, Campus Heilbronn. An animated chart shows management passing to a successor well before ownership does; the gap between the two curves is the interval he studies.">
+  <img src="assets/header-light.svg" width="100%" alt="Farzad Zandi: entrepreneurship, digital transformation, technology startups and family firms. TUM School of Management, Campus Heilbronn. An animated chart follows a firm from technology startup through succession to renewal by digital transformation.">
 </picture>
 
 <p align="center">
@@ -14,7 +14,7 @@
 <a href="https://www.webofscience.com/wos/author/record/AAE-2602-2021"><img src="assets/link-wos.svg" height="34" alt="Web of Science"></a>
 </p>
 
-I'm **Farzad Zandi**, a researcher in entrepreneurship, family business and SME digital transformation at the **TUM School of Management, Campus Heilbronn**. I study how succession and digital transformation shape renewal and growth in privately held firms. I'm a student research assistant at TUM's Global Center for Family Enterprise with Prof. Dr. Miriam Bird, and I'm completing the MSc in Management and Digital Technology.
+I'm **Farzad Zandi**, a researcher in entrepreneurship, digital transformation and family business at the **TUM School of Management, Campus Heilbronn**. I study how firms start, transform and grow: how technology startups win support, how SMEs use digital transformation to grow, and what happens when a family firm passes to the next generation. I'm a student research assistant at TUM's Global Center for Family Enterprise with Prof. Dr. Miriam Bird, and I'm completing the MSc in Management and Digital Technology.
 
 My work mixes interviews and coding in **NVivo**, data collection in **Python** and **Selenium**, and models in **R**, from firm-year panels to fuzzy-set QCA.
 
@@ -22,6 +22,7 @@ My work mixes interviews and coding in **NVivo**, data collection in **Python** 
 <a href="#what-i-study">What I study</a> &nbsp;·&nbsp;
 <a href="#how-a-project-runs">How a project runs</a> &nbsp;·&nbsp;
 <a href="#research-projects">Research projects</a> &nbsp;·&nbsp;
+<a href="#software-projects">Software projects</a> &nbsp;·&nbsp;
 <a href="#publications">Publications</a> &nbsp;·&nbsp;
 <a href="#methods-and-tools">Methods and tools</a> &nbsp;·&nbsp;
 <a href="#path-so-far">Path so far</a>
@@ -29,26 +30,28 @@ My work mixes interviews and coding in **NVivo**, data collection in **Python** 
 
 ## What I study
 
-My MSc thesis is *Digital Transformation and Successor Digital Competences: A Microfoundational Upper-Echelons Perspective to the Growth in German Family Firms*. It joins three questions I keep returning to.
-
-```mermaid
-flowchart LR
-    A(["Management passes<br/>to a successor"]) --> C{"Who decides while<br/>ownership is still split?"}
-    B(["Ownership passes<br/>later"]) --> C
-    C --> D["Digital transformation"]
-    S["Successor's digital<br/>competence"] --> D
-    W["Socioemotional<br/>wealth"] -. may shift .-> D
-    D --> R["Renewal"]
-    D --> G["Growth"]
-```
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/tree-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/tree-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/tree-dark.svg">
+  <img src="assets/tree-light.svg" width="100%" alt="Animated tree of research topics. Root: how firms start, transform and grow. Technology startups: which startups incubators accept, how evaluators challenge founders, born globals and new ventures. Digital transformation: platform capability and resilience, digital leadership and maturity, successors' digital competence. SME internationalisation: 32 internationalisation patterns, spotting opportunities abroad, branding advantage in exports. Family firm succession: management and ownership transfer, renewal and growth after succession. Change and learning: company culture in a crisis, absorptive capacity and performance.">
+</picture>
 
 <details>
-<summary><b>The questions in more detail</b></summary>
+<summary><b>What sits on each branch:</b> questions, findings and ideas I draw on</summary>
 <br>
 
-- **Ownership transitions.** Management and ownership rarely change hands at the same time. What explains the length of that interval?
-- **Incomplete transfer.** While decision rights are divided, how do firms handle commitments that are long-term and hard to reverse? Do the effects last once the transfer is complete?
-- **Renewal and digitalisation.** Which successor characteristics matter for renewal after succession, and where does socioemotional wealth set limits on technology investment?
+| Branch | Work | What it asks or finds | Ideas it draws on |
+|---|---|---|---|
+| **Technology startups** | [Incubation study](https://github.com/FarzadZandi/patterns-of-startups-acceptance-into-incubation-programs) | Which combinations of founder conditions go with acceptance into an incubator, and what feedback founders get | Theory-based view, configurational thinking |
+| **Digital transformation** | [JEIM 2024](https://doi.org/10.1108/JEIM-02-2023-0092) | In technology SMEs, platform capability and resilience carry the effect of digital resources through to international growth | Dynamic capabilities, resource-based view |
+| | MSc thesis | How successors' digital competence relates to the growth of German family firms | Upper echelons, microfoundations |
+| **SME internationalisation** | [JRME 2022](https://doi.org/10.1108/JRME-02-2021-0019) | A typology of 32 patterns; most of the firms studied expanded step by step and regionally | International entrepreneurship |
+| | [JEEE 2021](https://doi.org/10.1108/JEEE-02-2021-0051) | Managers' innovativeness, institutional knowledge and eye for opportunities support international growth | International entrepreneurship |
+| | [BFJ 2022](https://doi.org/10.1108/BFJ-08-2021-0952) | Marketing capabilities build a brand advantage, which goes with better export performance | Resource-based theory |
+| **Family firm succession** | [Succession data](https://github.com/FarzadZandi/orbis-succession-event-recognizer) | When management and ownership change hands, and who takes over | Socioemotional wealth, governance |
+| **Change and learning** | [JCCM 2023](https://doi.org/10.1111/1468-5973.12507) | How the COVID-19 shock changed the culture of a manufacturing firm | Denison culture model |
+| | [Meta-analysis](https://github.com/FarzadZandi/absorptive-capacity-sme-meta-analysis) | How strongly absorptive capacity goes with SME performance | Absorptive capacity |
 
 </details>
 
@@ -81,6 +84,7 @@ Each flowchart below opens on its own, and you can pan and zoom inside it.
 <br>
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f3e3f0", "primaryTextColor": "#2b1230", "primaryBorderColor": "#8e2a7c", "lineColor": "#8b8496", "edgeLabelBackground": "#d5eceb", "tertiaryTextColor": "#12403e"}}}%%
 flowchart TD
     F["Firm master"] --> J
     S["Shareholders"] --> J
@@ -106,6 +110,7 @@ The Orbis search behind it covers 16,698 German unlisted firms. Labels are candi
 <br>
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f3e3f0", "primaryTextColor": "#2b1230", "primaryBorderColor": "#8e2a7c", "lineColor": "#8b8496", "edgeLabelBackground": "#d5eceb", "tertiaryTextColor": "#12403e"}}}%%
 flowchart TD
     T["Pitch and Q&A transcripts"] --> G["Split by speaker"]
     G --> FO["Founder speech"]
@@ -131,6 +136,7 @@ The cohort has 70 startups, 27 accepted and 43 rejected. Transcripts and startup
 <br>
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f3e3f0", "primaryTextColor": "#2b1230", "primaryBorderColor": "#8e2a7c", "lineColor": "#8b8496", "edgeLabelBackground": "#d5eceb", "tertiaryTextColor": "#12403e"}}}%%
 flowchart TD
     I["Disposable income"] --> V["Vulnerability index,<br/>400 Kreise"]
     E["Leavers without a<br/>school certificate"] --> V
@@ -152,6 +158,7 @@ Building the index without pollution keeps the outcome out of the measure. The r
 <br>
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f3e3f0", "primaryTextColor": "#2b1230", "primaryBorderColor": "#8e2a7c", "lineColor": "#8b8496", "edgeLabelBackground": "#d5eceb", "tertiaryTextColor": "#12403e"}}}%%
 flowchart TD
     A["70 screened articles"] --> B["39 studies,<br/>10,011 observations"]
     B --> C["Reproduce the<br/>submitted result"]
@@ -173,6 +180,7 @@ The average association is positive, but it varies a lot between studies. [Open 
 <br>
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f3e3f0", "primaryTextColor": "#2b1230", "primaryBorderColor": "#8e2a7c", "lineColor": "#8b8496", "edgeLabelBackground": "#d5eceb", "tertiaryTextColor": "#12403e"}}}%%
 flowchart TD
     A["Coder 1"] --> M["Merge on record ID<br/>and validate"]
     B["Coder 2"] --> M
@@ -191,16 +199,156 @@ flowchart TD
 </details>
 
 <details>
-<summary><b>More data work:</b> forecasting, experiments and surveys</summary>
+<summary><b>More data work:</b> an experiment and a survey</summary>
 <br>
 
 | Project | What it does |
 |---|---|
-| [SalesForecast](https://github.com/FarzadZandi/SalesForecast) | Eight-week sales forecasts per store, comparing benchmarks, a random forest and an LSTM |
-| [RetailDemandForecasting](https://github.com/FarzadZandi/RetailDemandForecasting) | Twelve-month demand forecasts with a model chosen for each series |
-| [Weather-Forecast-Cluj-Napoca](https://github.com/FarzadZandi/Weather-Forecast-Cluj-Napoca) | Next-hour weather categories, where no learned model beat simple persistence on macro-F1 |
 | [Facebook-Ad-bidding-A-B-test-Project](https://github.com/FarzadZandi/Facebook-Ad-bidding-A-B-test-Project) | An A/B test of two bidding strategies, with an inconclusive result on efficiency |
 | [household-meal-preparation-preferences](https://github.com/FarzadZandi/household-meal-preparation-preferences) | Survey analysis of meal preparation, risk tolerance and procrastination |
+
+</details>
+
+## Software projects
+
+Select a card to open its repository.
+
+<p align="center">
+<a href="https://github.com/FarzadZandi/JobAppAuto-Daily"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-apply-dark.svg"><img src="assets/card-apply-light.svg" width="410" alt="Job application assistant: finds jobs, tailors a CV from verified facts and fills forms. The person always submits. Python, Claude, browser extension."></picture></a>
+<a href="https://github.com/FarzadZandi/Bundesagentur-f-r-Arbeit-Job-filter"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-filter-dark.svg"><img src="assets/card-filter-light.svg" width="410" alt="Job filter for Germany: scores public job ads against ten CV families and explains every decision. Python, SQLite, Excel output."></picture></a>
+<a href="https://github.com/FarzadZandi/SalesForecast"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-sales-dark.svg"><img src="assets/card-sales-light.svg" width="410" alt="Store sales forecast: forecast error over weeks 1 to 8 is 7.3 percent for a random forest, 10.5 for seasonal naive, 15.5 for LSTM and 16.3 for AutoETS."></picture></a>
+<a href="https://github.com/FarzadZandi/RetailDemandForecasting"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-retail-dark.svg"><img src="assets/card-retail-light.svg" width="410" alt="Retail demand forecasting: sorts each product series by its pattern, then picks the model that fits it. Python, StatsForecast."></picture></a>
+<a href="https://github.com/FarzadZandi/Weather-Forecast-Cluj-Napoca"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-weather-dark.svg"><img src="assets/card-weather-light.svg" width="410" alt="Weather forecasting test: assuming the next hour equals this hour scores 0.542 macro-F1, and the best trained model scores 0.530."></picture></a>
+<a href="https://github.com/FarzadZandi/Personal-Wallet-App"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-wallet-dark.svg"><img src="assets/card-wallet-light.svg" width="410" alt="Personal wallet: a small desktop app for income and expenses that keeps all data on your computer. Python, Tkinter."></picture></a>
+</p>
+
+<details>
+<summary><b>Job application assistant:</b> automation that stops before the submit button</summary>
+<br>
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f3e3f0", "primaryTextColor": "#2b1230", "primaryBorderColor": "#8e2a7c", "lineColor": "#8b8496", "edgeLabelBackground": "#d5eceb", "tertiaryTextColor": "#12403e"}}}%%
+flowchart TD
+    A["Job searches, company feeds<br/>and manual links"] --> B["Score each ad"]
+    B --> Q{"Worth a look?"}
+    Q -- no --> X["Archived"]
+    Q -- yes --> C["CV adapted<br/>to this job"]
+    L["Evidence ledger:<br/>confirmed facts only"] --> C
+    C --> E{"Every line backed<br/>by the ledger?"}
+    E -- no --> P["Shown to the person,<br/>never printed"]
+    E -- yes --> F["Browser extension<br/>fills the form"]
+    F --> S["The person checks<br/>and submits"]
+    S --> T["Tracker and archive"]
+```
+
+Submitting, consent boxes, CAPTCHAs and passwords are never automated. [Open the repository](https://github.com/FarzadZandi/JobAppAuto-Daily)
+
+</details>
+
+<details>
+<summary><b>Job filter for Germany:</b> from a public job search to a ranked list</summary>
+<br>
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f3e3f0", "primaryTextColor": "#2b1230", "primaryBorderColor": "#8e2a7c", "lineColor": "#8b8496", "edgeLabelBackground": "#d5eceb", "tertiaryTextColor": "#12403e"}}}%%
+flowchart TD
+    A["Bundesagentur für Arbeit<br/>search pages"] --> S["Skip ads<br/>already seen"]
+    S --> G{"Accepted<br/>job format?"}
+    G -- no --> D["Dropped, with<br/>the reason kept"]
+    G -- yes --> F["Score ten<br/>CV families"]
+    F --> R{"Route"}
+    R --> P["Priority"]
+    R --> V["Review"]
+    R --> L["German required"]
+    R --> C["Academic"]
+    P --> O["Excel workbooks with distance<br/>and federal state"]
+    V --> O
+    L --> O
+    C --> O
+    D --> O
+```
+
+Uncertain ads go to review, so that a person sees them. [Open the repository](https://github.com/FarzadZandi/Bundesagentur-f-r-Arbeit-Job-filter)
+
+</details>
+
+<details>
+<summary><b>Store sales forecast:</b> a contest between simple and complex models</summary>
+<br>
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f3e3f0", "primaryTextColor": "#2b1230", "primaryBorderColor": "#8e2a7c", "lineColor": "#8b8496", "edgeLabelBackground": "#d5eceb", "tertiaryTextColor": "#12403e"}}}%%
+flowchart TD
+    A["Daily sales,<br/>100 stores"] --> B["Complete weeks,<br/>no future leakage"]
+    B --> C["Four backtests of<br/>eight weeks each"]
+    C --> M1["Seasonal naive"]
+    C --> M2["AutoETS"]
+    C --> M3["Random forest"]
+    C --> M4["LSTM"]
+    M1 --> S["Best model<br/>for each store"]
+    M2 --> S
+    M3 --> S
+    M4 --> S
+    S --> O["Eight-week forecast"]
+```
+
+The random forest won 55 stores, and the simple seasonal rule still won 42. [Open the repository](https://github.com/FarzadZandi/SalesForecast)
+
+</details>
+
+<details>
+<summary><b>Retail demand forecasting:</b> choosing a model by the shape of the data</summary>
+<br>
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f3e3f0", "primaryTextColor": "#2b1230", "primaryBorderColor": "#8e2a7c", "lineColor": "#8b8496", "edgeLabelBackground": "#d5eceb", "tertiaryTextColor": "#12403e"}}}%%
+flowchart TD
+    A["Monthly sales<br/>per product class"] --> B["Check and<br/>fill missing months"]
+    B --> C{"Enough history,<br/>seasonal, zero sales?"}
+    C --> D["One of five<br/>categories"]
+    D --> E["Candidate models<br/>for that category"]
+    E --> F["Three rolling<br/>forecast origins"]
+    F --> G["Lowest error wins"]
+    G --> H["Next 12 months"]
+```
+
+Series with under 48 months of data skip the contest and use simple exponential smoothing. [Open the repository](https://github.com/FarzadZandi/RetailDemandForecasting)
+
+</details>
+
+<details>
+<summary><b>Weather forecasting test:</b> why the simple rule stayed on top</summary>
+<br>
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f3e3f0", "primaryTextColor": "#2b1230", "primaryBorderColor": "#8e2a7c", "lineColor": "#8b8496", "edgeLabelBackground": "#d5eceb", "tertiaryTextColor": "#12403e"}}}%%
+flowchart TD
+    A["Hourly weather,<br/>134,399 examples"] --> B["Split by time,<br/>newest 15% held out"]
+    B --> C["Eight trained models"]
+    B --> D["Simple rule: next hour<br/>equals this hour"]
+    C --> E{"Beats the rule<br/>on macro-F1?"}
+    D --> E
+    E -- "no: 0.530 against 0.542" --> F["Keep the<br/>simple rule"]
+```
+
+A useful negative result, reported as one. [Open the repository](https://github.com/FarzadZandi/Weather-Forecast-Cluj-Napoca)
+
+</details>
+
+<details>
+<summary><b>Personal wallet:</b> three small layers</summary>
+<br>
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f3e3f0", "primaryTextColor": "#2b1230", "primaryBorderColor": "#8e2a7c", "lineColor": "#8b8496", "edgeLabelBackground": "#d5eceb", "tertiaryTextColor": "#12403e"}}}%%
+flowchart TD
+    U["Tkinter interface"] --> V["Input validation"]
+    V --> R["Accounting rules<br/>with exact decimals"]
+    R --> C["Local CSV file"]
+    C --> D["Balance, totals<br/>and filters"]
+```
+
+It began as a programming assignment and is now a tested desktop app. [Open the repository](https://github.com/FarzadZandi/Personal-Wallet-App)
 
 </details>
 
@@ -214,7 +362,18 @@ flowchart TD
 | 2022 | [Branding advantage of agri-food companies in competitive export markets: a resource-based theory](https://doi.org/10.1108/BFJ-08-2021-0952)<br><sub>Aghazadeh, Beheshti Jazan Abadi\*, **Zandi**</sub> | *British Food Journal* |
 | 2021 | [International growth of SMEs: exploring the effects of adaptive selling, institutional knowledge, innovativeness and opportunity recognition](https://doi.org/10.1108/JEEE-02-2021-0051)<br><sub>Aghazadeh, **Zandi**\*</sub> | *Journal of Entrepreneurship in Emerging Economies* |
 
-<sub>\* Corresponding author. Current citation counts are on [Google Scholar](https://scholar.google.com/citations?user=VhQ2fz4AAAAJ&hl=en), and my full record is under ORCID [0000-0002-4273-5449](https://orcid.org/0000-0002-4273-5449).</sub>
+<sub>\* Corresponding author. Earlier work is on [Google Scholar](https://scholar.google.com/citations?user=VhQ2fz4AAAAJ&hl=en), and my record is under ORCID [0000-0002-4273-5449](https://orcid.org/0000-0002-4273-5449).</sub>
+
+### Citations
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/citations-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/citations-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/citations-dark.svg">
+  <img src="assets/citations-light.svg" width="100%" alt="Animated bar chart of citations per article from Crossref, updated every week. The article on digital transformation and SME internationalisation is the most cited.">
+</picture>
+
+This chart updates itself every Monday from Crossref. [Google Scholar](https://scholar.google.com/citations?user=VhQ2fz4AAAAJ&hl=en) covers more sources and showed 323 citations and an h-index of 5 on 24 December 2026.
 
 <details>
 <summary><b>Copy the BibTeX</b></summary>
@@ -288,4 +447,4 @@ I review for the *Journal of Innovation and Entrepreneurship*, *Thunderbird Inte
 
 If you work on succession, family firms or SME digital transformation, I'd be glad to hear from you on [LinkedIn](https://www.linkedin.com/in/farzad-zandi-165869225/).
 
-<sub>The artwork on this page is drawn by [`scripts/build_assets.py`](scripts/build_assets.py).</sub>
+<sub>The artwork on this page is drawn by [`scripts/build_assets.py`](scripts/build_assets.py), and the citation chart by [`scripts/update_citations.py`](scripts/update_citations.py).</sub>
