@@ -370,10 +370,10 @@ It began as a programming assignment and is now a tested desktop app. [Open the 
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/citations-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/citations-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/citations-dark.svg">
-  <img src="assets/citations-light.svg" width="100%" alt="Animated bar chart of citations per article from Crossref, updated every week. The article on digital transformation and SME internationalisation is the most cited.">
+  <img src="assets/citations-light.svg" width="100%" alt="Animated bar chart of citations per article from OpenAlex, updated every week. The article on digital transformation and SME internationalisation is the most cited.">
 </picture>
 
-This chart updates itself every Monday from Crossref. [Google Scholar](https://scholar.google.com/citations?user=VhQ2fz4AAAAJ&hl=en) covers more sources and showed 323 citations and an h-index of 5 on 24 December 2026.
+This chart updates itself every Monday from [OpenAlex](https://openalex.org/A5082079834). [Google Scholar](https://scholar.google.com/citations?user=VhQ2fz4AAAAJ&hl=en) covers more sources and showed 323 citations and an h-index of 5 on 24 December 2026.
 
 <details>
 <summary><b>Copy the BibTeX</b></summary>
