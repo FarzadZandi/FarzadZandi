@@ -14,7 +14,7 @@
 <a href="https://www.webofscience.com/wos/author/record/AAE-2602-2021"><img src="assets/link-wos.svg" height="34" alt="Web of Science"></a>
 </p>
 
-I'm **Farzad Zandi**, a researcher in entrepreneurship, digital transformation and family business at the **TUM School of Management, Campus Heilbronn**. I study how firms start, transform and grow: how technology startups win support, how SMEs use digital transformation to grow, and what happens when a family firm passes to the next generation. I'm a student research assistant at TUM's Global Center for Family Enterprise with Prof. Dr. Miriam Bird, and I'm completing the MSc in Management and Digital Technology.
+I'm **Farzad Zandi**, a researcher in entrepreneurship, digital transformation and family business at the **TUM School of Management, Campus Heilbronn**. I study how firms start, transform and grow: how technology startups win support, how SMEs use digital transformation to grow, and what happens when a family firm passes to the next generation. I'm a student research assistant at TUM's Global Center for Family Enterprise, and I'm completing the MSc in Management and Digital Technology.
 
 My work mixes interviews and coding in **NVivo**, data collection in **Python** and **Selenium**, and models in **R**, from firm-year panels to fuzzy-set QCA.
 
