@@ -215,7 +215,7 @@ Select a card to open its repository.
 
 <p align="center">
 <a href="https://github.com/FarzadZandi/JobAppAuto-Daily"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-apply-dark.svg"><img src="assets/card-apply-light.svg" width="410" alt="Job application assistant: finds jobs, tailors a CV from verified facts and fills forms. The person always submits. Python, Claude, browser extension."></picture></a>
-<a href="https://github.com/FarzadZandi/Bundesagentur-f-r-Arbeit-Job-filter"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-filter-dark.svg"><img src="assets/card-filter-light.svg" width="410" alt="Job filter for Germany: scores public job ads against ten CV families and explains every decision. Python, SQLite, Excel output."></picture></a>
+<a href="https://github.com/FarzadZandi/german-job-filter"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-filter-dark.svg"><img src="assets/card-filter-light.svg" width="410" alt="German Job Filter: finds jobs in Germany and matches each to your own CV or CV families. Python, SQLite, Excel output."></picture></a>
 <a href="https://github.com/FarzadZandi/SalesForecast"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-sales-dark.svg"><img src="assets/card-sales-light.svg" width="410" alt="Store sales forecast: forecast error over weeks 1 to 8 is 7.3 percent for a random forest, 10.5 for seasonal naive, 15.5 for LSTM and 16.3 for AutoETS."></picture></a>
 <a href="https://github.com/FarzadZandi/RetailDemandForecasting"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-retail-dark.svg"><img src="assets/card-retail-light.svg" width="410" alt="Retail demand forecasting: sorts each product series by its pattern, then picks the model that fits it. Python, StatsForecast."></picture></a>
 <a href="https://github.com/FarzadZandi/Weather-Forecast-Cluj-Napoca"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-weather-dark.svg"><img src="assets/card-weather-light.svg" width="410" alt="Weather forecasting test: assuming the next hour equals this hour scores 0.542 macro-F1, and the best trained model scores 0.530."></picture></a>
@@ -246,7 +246,7 @@ Submitting, consent boxes, CAPTCHAs and passwords are never automated. [Open the
 </details>
 
 <details>
-<summary><b>Job filter for Germany:</b> from a public job search to a ranked list</summary>
+<summary><b>German Job Filter:</b> from a public job search to a ranked list</summary>
 <br>
 
 ```mermaid
@@ -255,7 +255,7 @@ flowchart TD
     A["Bundesagentur für Arbeit<br/>search pages"] --> S["Skip ads<br/>already seen"]
     S --> G{"Accepted<br/>job format?"}
     G -- no --> D["Dropped, with<br/>the reason kept"]
-    G -- yes --> F["Score ten<br/>CV families"]
+    G -- yes --> F["Score your<br/>CV families"]
     F --> R{"Route"}
     R --> P["Priority"]
     R --> V["Review"]
@@ -268,7 +268,7 @@ flowchart TD
     D --> O
 ```
 
-Uncertain ads go to review, so that a person sees them. [Open the repository](https://github.com/FarzadZandi/Bundesagentur-f-r-Arbeit-Job-filter)
+Claude or ChatGPT sets it up from your CV: it searches the web for fitting jobs, suggests open ones and chooses the CV families, or works with one CV. Uncertain ads go to review, so that a person sees them. [Open the repository](https://github.com/FarzadZandi/german-job-filter)
 
 </details>
 

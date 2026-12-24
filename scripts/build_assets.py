@@ -474,7 +474,7 @@ CARDS = [
     ("meta", "Absorptive capacity meta-analysis", "Audits and re-estimates 39 studies of absorptive capacity and SME performance.", "R, random-effects models", m_forest),
     ("kappa", "Intercoder reliability calculator", "Compares two coders, reports kappa and AC1, and locks the agreed dictionary.", "Python, Excel reports", m_kappa),
     ("apply", "Job application assistant", "Finds jobs, tailors a CV from verified facts and fills forms. The person always submits.", "Python, Claude, browser extension", m_apply),
-    ("filter", "Job filter for Germany", "Scores public job ads against ten CV families and explains every decision.", "Python, SQLite, Excel output", m_filter),
+    ("filter", "German Job Filter", "Finds jobs in Germany and matches each to your own CV or CV families.", "Python, SQLite, Excel output", m_filter),
     ("sales", "Store sales forecast", "Eight-week forecasts for 100 stores, with the best validated model per store.", "Python, random forest, LSTM", m_sales),
     ("retail", "Retail demand forecasting", "Sorts each product series by its pattern, then picks the model that fits it.", "Python, StatsForecast", m_retail),
     ("weather", "Weather forecasting test", "Can machine learning beat a simple rule for the next hour in Cluj-Napoca?", "Python, scikit-learn, XGBoost", m_weather),
