@@ -22,6 +22,7 @@ My work mixes interviews and coding in **NVivo**, data collection in **Python** 
 <a href="#what-i-study">What I study</a> &nbsp;·&nbsp;
 <a href="#how-a-project-runs">How a project runs</a> &nbsp;·&nbsp;
 <a href="#research-projects">Research projects</a> &nbsp;·&nbsp;
+<a href="#data-analytics-and-forecasting">Data analytics</a> &nbsp;·&nbsp;
 <a href="#software-projects">Software projects</a> &nbsp;·&nbsp;
 <a href="#publications">Publications</a> &nbsp;·&nbsp;
 <a href="#methods-and-tools">Methods and tools</a> &nbsp;·&nbsp;
@@ -198,79 +199,17 @@ flowchart TD
 
 </details>
 
-<details>
-<summary><b>More data work:</b> an experiment and a survey</summary>
-<br>
+## Data analytics and forecasting
 
-| Project | What it does |
-|---|---|
-| [Facebook-Ad-bidding-A-B-test-Project](https://github.com/FarzadZandi/Facebook-Ad-bidding-A-B-test-Project) | An A/B test of two bidding strategies, with an inconclusive result on efficiency |
-| [household-meal-preparation-preferences](https://github.com/FarzadZandi/household-meal-preparation-preferences) | Survey analysis of meal preparation, risk tolerance and procrastination |
-
-</details>
-
-## Software projects
-
-Select a card to open its repository.
+Forecasts, an experiment and a survey. Select a card to open its repository.
 
 <p align="center">
-<a href="https://github.com/FarzadZandi/JobAppAuto-Daily"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-apply-dark.svg"><img src="assets/card-apply-light.svg" width="410" alt="Job application assistant: finds jobs, tailors a CV from verified facts and fills forms. The person always submits. Python, Claude, browser extension."></picture></a>
-<a href="https://github.com/FarzadZandi/german-job-filter"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-filter-dark.svg"><img src="assets/card-filter-light.svg" width="410" alt="German Job Filter: finds jobs in Germany and matches each to your own CV or CV families. Python, SQLite, Excel output."></picture></a>
 <a href="https://github.com/FarzadZandi/SalesForecast"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-sales-dark.svg"><img src="assets/card-sales-light.svg" width="410" alt="Store sales forecast: forecast error over weeks 1 to 8 is 7.3 percent for a random forest, 10.5 for seasonal naive, 15.5 for LSTM and 16.3 for AutoETS."></picture></a>
 <a href="https://github.com/FarzadZandi/RetailDemandForecasting"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-retail-dark.svg"><img src="assets/card-retail-light.svg" width="410" alt="Retail demand forecasting: sorts each product series by its pattern, then picks the model that fits it. Python, StatsForecast."></picture></a>
 <a href="https://github.com/FarzadZandi/Weather-Forecast-Cluj-Napoca"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-weather-dark.svg"><img src="assets/card-weather-light.svg" width="410" alt="Weather forecasting test: assuming the next hour equals this hour scores 0.542 macro-F1, and the best trained model scores 0.530."></picture></a>
-<a href="https://github.com/FarzadZandi/Personal-Wallet-App"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-wallet-dark.svg"><img src="assets/card-wallet-light.svg" width="410" alt="Personal wallet: a small desktop app for income and expenses that keeps all data on your computer. Python, Tkinter."></picture></a>
+<a href="https://github.com/FarzadZandi/Facebook-Ad-bidding-A-B-test-Project"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-abtest-dark.svg"><img src="assets/card-abtest-light.svg" width="410" alt="Facebook ad A/B test: average bidding earned 32 percent more in total and 10 percent more per 1,000 impressions, but the second interval includes zero. R."></picture></a>
+<a href="https://github.com/FarzadZandi/household-meal-preparation-preferences"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-meals-dark.svg"><img src="assets/card-meals-light.svg" width="410" alt="Household meal preparation: relates risk taking, future focus and procrastination to the number of meals people cooked in two days. R, count models."></picture></a>
 </p>
-
-<details>
-<summary><b>Job application assistant:</b> automation that stops before the submit button</summary>
-<br>
-
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f3e3f0", "primaryTextColor": "#2b1230", "primaryBorderColor": "#8e2a7c", "lineColor": "#8b8496", "edgeLabelBackground": "#d5eceb", "tertiaryTextColor": "#12403e"}}}%%
-flowchart TD
-    A["Job searches, company feeds<br/>and manual links"] --> B["Score each ad"]
-    B --> Q{"Worth a look?"}
-    Q -- no --> X["Archived"]
-    Q -- yes --> C["CV adapted<br/>to this job"]
-    L["Evidence ledger:<br/>confirmed facts only"] --> C
-    C --> E{"Every line backed<br/>by the ledger?"}
-    E -- no --> P["Shown to the person,<br/>never printed"]
-    E -- yes --> F["Browser extension<br/>fills the form"]
-    F --> S["The person checks<br/>and submits"]
-    S --> T["Tracker and archive"]
-```
-
-Submitting, consent boxes, CAPTCHAs and passwords are never automated. [Open the repository](https://github.com/FarzadZandi/JobAppAuto-Daily)
-
-</details>
-
-<details>
-<summary><b>German Job Filter:</b> from a public job search to a ranked list</summary>
-<br>
-
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f3e3f0", "primaryTextColor": "#2b1230", "primaryBorderColor": "#8e2a7c", "lineColor": "#8b8496", "edgeLabelBackground": "#d5eceb", "tertiaryTextColor": "#12403e"}}}%%
-flowchart TD
-    A["Bundesagentur für Arbeit<br/>search pages"] --> S["Skip ads<br/>already seen"]
-    S --> G{"Accepted<br/>job format?"}
-    G -- no --> D["Dropped, with<br/>the reason kept"]
-    G -- yes --> F["Score your<br/>CV families"]
-    F --> R{"Route"}
-    R --> P["Priority"]
-    R --> V["Review"]
-    R --> L["German required"]
-    R --> C["Academic"]
-    P --> O["Excel workbooks with distance<br/>and federal state"]
-    V --> O
-    L --> O
-    C --> O
-    D --> O
-```
-
-Claude or ChatGPT sets it up from your CV: it searches the web for fitting jobs, suggests open ones and chooses the CV families, or works with one CV. Uncertain ads go to review, so that a person sees them. [Open the repository](https://github.com/FarzadZandi/german-job-filter)
-
-</details>
 
 <details>
 <summary><b>Store sales forecast:</b> a contest between simple and complex models</summary>
@@ -332,6 +271,111 @@ flowchart TD
 ```
 
 A useful negative result, reported as one. [Open the repository](https://github.com/FarzadZandi/Weather-Forecast-Cluj-Napoca)
+
+</details>
+
+<details>
+<summary><b>Facebook ad A/B test:</b> why higher earnings did not settle it</summary>
+<br>
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f3e3f0", "primaryTextColor": "#2b1230", "primaryBorderColor": "#8e2a7c", "lineColor": "#8b8496", "edgeLabelBackground": "#d5eceb", "tertiaryTextColor": "#12403e"}}}%%
+flowchart TD
+    A["Maximum bidding,<br/>40 observations"] --> V["Validate files,<br/>build funnel metrics"]
+    B["Average bidding,<br/>40 observations"] --> V
+    V --> T["Total earnings<br/>+31.8%"]
+    V --> I["Impressions<br/>+18.5%"]
+    T --> E["Earnings per 1,000 impressions<br/>+9.9%, p = 0.062"]
+    I --> E
+    E --> Q{"95% interval<br/>above zero?"}
+    Q -- no --> R["Inconclusive: test again<br/>with cost data"]
+```
+
+Average bidding earned more in total, but it was also shown more often. The files do not show how the groups were assigned. [Open the repository](https://github.com/FarzadZandi/Facebook-Ad-bidding-A-B-test-Project)
+
+</details>
+
+<details>
+<summary><b>Household meal preparation:</b> one survey question, several models</summary>
+<br>
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f3e3f0", "primaryTextColor": "#2b1230", "primaryBorderColor": "#8e2a7c", "lineColor": "#8b8496", "edgeLabelBackground": "#d5eceb", "tertiaryTextColor": "#12403e"}}}%%
+flowchart TD
+    S["German survey,<br/>wave 1"] --> C["Clean and recode,<br/>missing answers kept visible"]
+    C --> X["Risk taking, future focus,<br/>procrastination"]
+    C --> K["Controls: age, income,<br/>education, diet"]
+    X --> M["Poisson model with<br/>robust errors"]
+    K --> M
+    M --> S1["Negative binomial"]
+    M --> S2["OLS and robust<br/>regression"]
+    M --> S3["Other coding of<br/>more than 10 meals"]
+    S1 --> R["Report with<br/>diagnostics"]
+    S2 --> R
+    S3 --> R
+```
+
+The results are associations, not effects. The survey answers stay private. [Open the repository](https://github.com/FarzadZandi/household-meal-preparation-preferences)
+
+</details>
+
+## Software projects
+
+Applications for everyday use. Select a card to open its repository.
+
+<p align="center">
+<a href="https://github.com/FarzadZandi/JobAppAuto-Daily"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-apply-dark.svg"><img src="assets/card-apply-light.svg" width="410" alt="Job application assistant: finds jobs, tailors a CV from verified facts and fills forms. The person always submits. Python, Claude, browser extension."></picture></a>
+<a href="https://github.com/FarzadZandi/german-job-filter"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-filter-dark.svg"><img src="assets/card-filter-light.svg" width="410" alt="German Job Filter: finds jobs in Germany and matches each to your own CV or CV families. Python, SQLite, Excel output."></picture></a>
+<a href="https://github.com/FarzadZandi/Personal-Wallet-App"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-wallet-dark.svg"><img src="assets/card-wallet-light.svg" width="410" alt="Personal wallet: a small desktop app for income and expenses that keeps all data on your computer. Python, Tkinter."></picture></a>
+</p>
+
+<details>
+<summary><b>Job application assistant:</b> automation that stops before the submit button</summary>
+<br>
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f3e3f0", "primaryTextColor": "#2b1230", "primaryBorderColor": "#8e2a7c", "lineColor": "#8b8496", "edgeLabelBackground": "#d5eceb", "tertiaryTextColor": "#12403e"}}}%%
+flowchart TD
+    A["Job searches, company feeds<br/>and manual links"] --> B["Score each ad"]
+    B --> Q{"Worth a look?"}
+    Q -- no --> X["Archived"]
+    Q -- yes --> C["CV adapted<br/>to this job"]
+    L["Evidence ledger:<br/>confirmed facts only"] --> C
+    C --> E{"Every line backed<br/>by the ledger?"}
+    E -- no --> P["Shown to the person,<br/>never printed"]
+    E -- yes --> F["Browser extension<br/>fills the form"]
+    F --> S["The person checks<br/>and submits"]
+    S --> T["Tracker and archive"]
+```
+
+Submitting, consent boxes, CAPTCHAs and passwords are never automated. [Open the repository](https://github.com/FarzadZandi/JobAppAuto-Daily)
+
+</details>
+
+<details>
+<summary><b>German Job Filter:</b> from a public job search to a ranked list</summary>
+<br>
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f3e3f0", "primaryTextColor": "#2b1230", "primaryBorderColor": "#8e2a7c", "lineColor": "#8b8496", "edgeLabelBackground": "#d5eceb", "tertiaryTextColor": "#12403e"}}}%%
+flowchart TD
+    A["Bundesagentur für Arbeit<br/>search pages"] --> S["Skip ads<br/>already seen"]
+    S --> G{"Accepted<br/>job format?"}
+    G -- no --> D["Dropped, with<br/>the reason kept"]
+    G -- yes --> F["Score your<br/>CV families"]
+    F --> R{"Route"}
+    R --> P["Priority"]
+    R --> V["Review"]
+    R --> L["German required"]
+    R --> C["Academic"]
+    P --> O["Excel workbooks with distance<br/>and federal state"]
+    V --> O
+    L --> O
+    C --> O
+    D --> O
+```
+
+Claude or ChatGPT sets it up from your CV: it searches the web for fitting jobs, suggests open ones and chooses the CV families, or works with one CV. Uncertain ads go to review, so that a person sees them. [Open the repository](https://github.com/FarzadZandi/german-job-filter)
 
 </details>
 

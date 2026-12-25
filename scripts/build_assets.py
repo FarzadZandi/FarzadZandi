@@ -449,6 +449,40 @@ def m_weather(s):
     s.style(".hr{animation:hr 6s infinite both}@keyframes hr{0%{opacity:.3}8%,22%{opacity:1}34%,100%{opacity:.3}}")
 
 
+def m_abtest(s):
+    # lift of average over maximum bidding in percent of the control mean, with Welch 95 % intervals
+    rows = [("Total earnings", 31.8, 24.9, 38.6), ("Per 1,000 impressions", 9.9, -.5, 20.3)]
+    X = lambda v: 186 + (v + 5) * 4.4
+    s.path(f"M{X(0):.1f} 14V92", "mute", 1.5, extra='stroke-dasharray="3 4"')
+    for i, (l, m, a, b) in enumerate(rows):
+        y, c = 34 + i * 38, "new" if i == 0 else "old"
+        s.text(24, y + 4.5, l, "sans", 13, "mute")
+        s.path(f"M{X(a):.1f} {y}H{X(b):.1f}M{X(a):.1f} {y-6}v12M{X(b):.1f} {y-6}v12", c, 2.5, cls="ab",
+               extra=f'style="transform-origin:{X(m):.1f}px {y}px;animation-delay:{i*.9}s"')
+        s.dot(X(m), y, 5.5, c)
+        s.text(X(m), y - 11, f"+{m:.0f}%", "bold", 13, c, "middle")
+    s.text(X(0), 108, "0", "sans", 12, "mute", "middle")
+    s.text(205, 124, "95% intervals: the fair comparison reaches zero", "ital", 13.5, "mute", "middle")
+    s.style(".ab{animation:ab 8s ease-out infinite both}@keyframes ab{0%,5%{transform:scaleX(.03)}28%,100%{transform:none}}")
+
+
+def m_meals(s):
+    for i, l in enumerate(("risk taking", "future focus", "putting off")):
+        y = 26 + i * 30
+        s.text(106, y + 4.5, l, "sans", 13, "mute", "end")
+        s.path(f"M118 {y}H222", "line", 4)
+        s.dot(170, y, 7, "old", "kn", f'style="animation-delay:{-i*2.3:.1f}s;animation-duration:{7+i}s"')
+    s.path("M238 56h24m-7 -6l7 6l-7 6", "mute", 2)
+    for i in range(12):
+        x, y = 288 + i % 4 * 28, 26 + i // 4 * 30
+        s.add(f'<circle cx="{x}" cy="{y}" r="10" fill="none" stroke="{s.c["line"]}" stroke-width="2"/>')
+        if i < 11: s.dot(x, y, 6.5, "new", "ml", f'style="animation-delay:{i*.35:.2f}s"')
+    s.text(170, 118, "scales from 0 to 10", "sans", 13, "mute", "middle")
+    s.text(330, 118, "meals in two days", "sans", 13, "new", "middle")
+    s.style(".kn{animation:kn 7s ease-in-out infinite both}@keyframes kn{0%,100%{transform:translateX(-38px)}50%{transform:translateX(38px)}}"
+            ".ml{animation:ml 8s infinite both}@keyframes ml{0%{opacity:0}5%,90%{opacity:1}100%{opacity:0}}")
+
+
 def m_wallet(s):
     ch = [70, -22, -14, 30, -26, 18]
     x, bal = 28, 0
@@ -478,6 +512,8 @@ CARDS = [
     ("sales", "Store sales forecast", "Eight-week forecasts for 100 stores, with the best validated model per store.", "Python, random forest, LSTM", m_sales),
     ("retail", "Retail demand forecasting", "Sorts each product series by its pattern, then picks the model that fits it.", "Python, StatsForecast", m_retail),
     ("weather", "Weather forecasting test", "Can machine learning beat a simple rule for the next hour in Cluj-Napoca?", "Python, scikit-learn, XGBoost", m_weather),
+    ("abtest", "Facebook ad A/B test", "Does average bidding earn more than maximum bidding, once impressions are equal?", "R, Welch tests, Holm correction", m_abtest),
+    ("meals", "Household meal preparation", "Do risk taking, future focus and procrastination go with how often people cook?", "R, targets, count models", m_meals),
     ("wallet", "Personal wallet", "A small desktop app for income and expenses that keeps all data on your computer.", "Python, Tkinter", m_wallet),
 ]
 
