@@ -483,6 +483,29 @@ def m_meals(s):
             ".ml{animation:ml 8s infinite both}@keyframes ml{0%{opacity:0}5%,90%{opacity:1}100%{opacity:0}}")
 
 
+def m_scraper(s):
+    # researchers in a field are scanned, then the closest ones form a ranked list
+    hits = {(1, 1): 0, (4, 0): 1, (2, 3): 2, (5, 2): 3}
+    for i in range(7):
+        for j in range(4):
+            x, y = 28 + i * 24, 26 + j * 24
+            s.dot(x, y, 4.5, "line")
+            if (i, j) in hits:
+                s.dot(x, y, 6, "new", "ht", f'style="animation-delay:{.6+i*.35:.2f}s"')
+    s.path("M16 16V108", "old", 2.5, cls="sw")
+    s.path("M196 61h24m-7 -6l7 6l-7 6", "mute", 2)
+    for k, w in enumerate((132, 112, 90, 68)):
+        y = 20 + k * 22
+        s.text(244, y + 12, str(k + 1), "bold", 13, "mute", "end")
+        s.rect(254, y, w, 14, "new" if k < 2 else "old", r=3, cls="rk",
+               extra=f'style="transform-origin:254px 0;animation-delay:{k*.35:.2f}s"')
+    s.text(100, 124, "researchers in your field", "sans", 13, "mute", "middle")
+    s.text(320, 124, "ranked shortlist", "sans", 13, "new", "middle")
+    s.style(".sw{animation:sw 8s ease-in-out infinite both}@keyframes sw{0%{transform:none;opacity:0}5%{opacity:1}35%{transform:translateX(172px);opacity:1}40%,100%{transform:translateX(172px);opacity:0}}"
+            ".ht{animation:ht 8s infinite both}@keyframes ht{0%{opacity:0}5%,92%{opacity:1}100%{opacity:0}}"
+            ".rk{animation:rk 8s ease-out infinite both}@keyframes rk{0%,30%{transform:scaleX(0)}48%,94%{transform:none;opacity:1}100%{opacity:0}}")
+
+
 def m_wallet(s):
     ch = [70, -22, -14, 30, -26, 18]
     x, bal = 28, 0
@@ -514,6 +537,7 @@ CARDS = [
     ("weather", "Weather forecasting test", "Can machine learning beat a simple rule for the next hour in Cluj-Napoca?", "Python, scikit-learn, XGBoost", m_weather),
     ("abtest", "Facebook ad A/B test", "Does average bidding earn more than maximum bidding, once impressions are equal?", "R, Welch tests, Holm correction", m_abtest),
     ("meals", "Household meal preparation", "Do risk taking, future focus and procrastination go with how often people cook?", "R, targets, count models", m_meals),
+    ("scraper", "Scientific Scraper", "Finds likely PhD supervisors and open PhD positions in your field across Europe.", "Python, OpenAlex, Excel output", m_scraper),
     ("wallet", "Personal wallet", "A small desktop app for income and expenses that keeps all data on your computer.", "Python, Tkinter", m_wallet),
 ]
 

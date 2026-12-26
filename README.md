@@ -326,6 +326,7 @@ Applications for everyday use. Select a card to open its repository.
 <p align="center">
 <a href="https://github.com/FarzadZandi/JobAppAuto-Daily"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-apply-dark.svg"><img src="assets/card-apply-light.svg" width="410" alt="Job application assistant: finds jobs, tailors a CV from verified facts and fills forms. The person always submits. Python, Claude, browser extension."></picture></a>
 <a href="https://github.com/FarzadZandi/german-job-filter"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-filter-dark.svg"><img src="assets/card-filter-light.svg" width="410" alt="German Job Filter: finds jobs in Germany and matches each to your own CV or CV families. Python, SQLite, Excel output."></picture></a>
+<a href="https://github.com/FarzadZandi/scientific_scraper_app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-scraper-dark.svg"><img src="assets/card-scraper-light.svg" width="410" alt="Scientific Scraper: finds likely PhD supervisors and open PhD positions in your field across Europe. Python, OpenAlex, Excel output."></picture></a>
 <a href="https://github.com/FarzadZandi/Personal-Wallet-App"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-wallet-dark.svg"><img src="assets/card-wallet-light.svg" width="410" alt="Personal wallet: a small desktop app for income and expenses that keeps all data on your computer. Python, Tkinter."></picture></a>
 </p>
 
@@ -376,6 +377,26 @@ flowchart TD
 ```
 
 Claude or ChatGPT sets it up from your CV: it searches the web for fitting jobs, suggests open ones and chooses the CV families, or works with one CV. Uncertain ads go to review, so that a person sees them. [Open the repository](https://github.com/FarzadZandi/german-job-filter)
+
+</details>
+
+<details>
+<summary><b>Scientific Scraper:</b> from a few keywords to a supervisor shortlist</summary>
+<br>
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f3e3f0", "primaryTextColor": "#2b1230", "primaryBorderColor": "#8e2a7c", "lineColor": "#8b8496", "edgeLabelBackground": "#d5eceb", "tertiaryTextColor": "#12403e"}}}%%
+flowchart TD
+    K["Your keywords<br/>or your CV"] --> F["Research topics<br/>of your field"]
+    F --> A["Researchers from OpenAlex,<br/>ORCID and institution websites"]
+    A --> S["Supervisor score,<br/>0 to 100"]
+    S --> P["Ranked list in Excel"]
+    F --> J["PhD job sites that<br/>allow automated reading"]
+    J --> M["Ads that fit, with deadlines<br/>and language flags"]
+    M --> Q["Position list in Excel"]
+```
+
+It collects no e-mail addresses or phone numbers from institution websites, and ranks without an ORCID entry are marked as estimates. [Open the repository](https://github.com/FarzadZandi/scientific_scraper_app)
 
 </details>
 
