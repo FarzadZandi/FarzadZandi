@@ -6,12 +6,12 @@
 </picture>
 
 <p align="center">
-<a href="https://scholar.google.com/citations?user=VhQ2fz4AAAAJ&hl=en"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-scholar-dark.svg"><img src="assets/link-scholar-light.svg" width="116" alt="Google Scholar"></picture></a>
-<a href="https://www.linkedin.com/in/farzad-zandi-165869225/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-linkedin-dark.svg"><img src="assets/link-linkedin-light.svg" width="116" alt="LinkedIn"></picture></a>
-<a href="https://www.researchgate.net/profile/Farzad-Zandi-2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-researchgate-dark.svg"><img src="assets/link-researchgate-light.svg" width="116" alt="ResearchGate"></picture></a>
-<a href="https://orcid.org/0000-0002-4273-5449"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-orcid-dark.svg"><img src="assets/link-orcid-light.svg" width="116" alt="ORCID"></picture></a>
-<a href="https://www.scopus.com/authid/detail.uri?authorId=57238652400"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-scopus-dark.svg"><img src="assets/link-scopus-light.svg" width="116" alt="Scopus"></picture></a>
-<a href="https://www.webofscience.com/wos/author/record/AAE-2602-2021"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-wos-dark.svg"><img src="assets/link-wos-light.svg" width="116" alt="Web of Science"></picture></a>
+<a href="https://scholar.google.com/citations?user=VhQ2fz4AAAAJ&hl=en"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-scholar-dark.svg"><img src="assets/link-scholar-light.svg" width="90" alt="Google Scholar"></picture></a>
+<a href="https://www.linkedin.com/in/farzad-zandi-165869225/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-linkedin-dark.svg"><img src="assets/link-linkedin-light.svg" width="90" alt="LinkedIn"></picture></a>
+<a href="https://www.researchgate.net/profile/Farzad-Zandi-2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-researchgate-dark.svg"><img src="assets/link-researchgate-light.svg" width="90" alt="ResearchGate"></picture></a>
+<a href="https://orcid.org/0000-0002-4273-5449"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-orcid-dark.svg"><img src="assets/link-orcid-light.svg" width="90" alt="ORCID"></picture></a>
+<a href="https://www.scopus.com/authid/detail.uri?authorId=57238652400"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-scopus-dark.svg"><img src="assets/link-scopus-light.svg" width="90" alt="Scopus"></picture></a>
+<a href="https://www.webofscience.com/wos/author/record/AAE-2602-2021"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-wos-dark.svg"><img src="assets/link-wos-light.svg" width="90" alt="Web of Science"></picture></a>
 </p>
 
 I'm **Farzad Zandi**, a researcher in entrepreneurship, digital transformation and family business at the **TUM School of Management, Campus Heilbronn**. I study how firms start, transform and grow: how technology startups win support, how SMEs use digital transformation to grow, and what happens when a family firm passes to the next generation. I'm a student research assistant at TUM's Global Center for Family Enterprise, and I'm completing the MSc in Management and Digital Technology.

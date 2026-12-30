@@ -613,7 +613,7 @@ def button(key, label, logo, colors, theme):
     s.rect(1, 1, 114, 90, "bg", "line", 10)
     d = re.search(r'<path d="([^"]+)"', (LOGOS / f"{logo}.svg").read_text()).group(1)
     s.add(f'<path transform="translate(40,13) scale(1.5)" fill="{colors[theme == "dark"]}" d="{d}"/>')
-    s.text(58, 74, label, "bold", 13, "ink", "middle")
+    s.text(58, 74, label, "bold", 14, "ink", "middle")
     s.save(f"link-{key}-{theme}.svg")
 
 
