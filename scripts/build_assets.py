@@ -7,6 +7,7 @@ Each picture is plain SVG and CSS with a subset font embedded, because GitHub
 does not run scripts or load outside fonts in README images. Colours: purple
 leads, with turquoise, yellow and dark blue in support.
 """
+import re
 import base64, io, math
 from pathlib import Path
 from html import escape
@@ -606,12 +607,25 @@ def timeline(theme, mobile):
 
 
 # --------------------------------------------------------------- buttons
-def button(key, label, fill):
-    w = round(width(label, "bold", 15)) + 32
-    s = Svg(w, 36, "light")
-    s.rect(0, 0, w, 36, fill, r=6)
-    s.text(w / 2, 23.5, label, "bold", 15, "#ffffff", "middle")
-    s.save(f"link-{key}.svg")
+def button(key, label, logo, colors, theme):
+    # logo on top, name below; the icon paths come unchanged from Simple Icons (scripts/logos)
+    s = Svg(116, 92, theme)
+    s.rect(1, 1, 114, 90, "bg", "line", 10)
+    d = re.search(r'<path d="([^"]+)"', (LOGOS / f"{logo}.svg").read_text()).group(1)
+    s.add(f'<path transform="translate(40,13) scale(1.5)" fill="{colors[theme == "dark"]}" d="{d}"/>')
+    s.text(58, 74, label, "bold", 13, "ink", "middle")
+    s.save(f"link-{key}-{theme}.svg")
+
+
+LOGOS = Path(__file__).parent / "logos"
+BUTTONS = (  # key, label, logo file, colour on light, colour on dark
+    ("scholar", "Google Scholar", "googlescholar", ("#4285f4", "#4285f4")),
+    ("linkedin", "LinkedIn", "linkedin", ("#0a66c2", "#4a9ae0")),
+    ("researchgate", "ResearchGate", "researchgate", ("#00a896", "#00ccbb")),
+    ("orcid", "ORCID", "orcid", ("#a6ce39", "#a6ce39")),
+    ("scopus", "Scopus", "scopus", ("#e9711c", "#e9711c")),
+    ("wos", "Web of Science", "clarivate", ("#000000", "#ffffff")),
+)
 
 
 if __name__ == "__main__":
@@ -620,7 +634,4 @@ if __name__ == "__main__":
         for mob in (False, True):
             header(th, mob); pipeline(th, mob); tree(th, mob); timeline(th, mob)
         for c in CARDS: card(th, c)
-    for k, l in (("scholar", "Google Scholar"), ("linkedin", "LinkedIn"), ("researchgate", "ResearchGate")):
-        button(k, l, "#8e2a7c")
-    for k, l in (("orcid", "ORCID"), ("scopus", "Scopus"), ("wos", "Web of Science")):
-        button(k, l, "#1b4a75")
+        for b in BUTTONS: button(*b, th)
